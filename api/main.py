@@ -78,6 +78,16 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": "cardiotox-pipeline"}
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {
+        "service": "cardiotox-pipeline",
+        "status": "ok",
+        "frontend": "http://localhost:5173",
+        "health": "/api/health",
+    }
+
+
 @app.post("/api/predict")
 def predict(request: PredictionRequest) -> dict[str, Any]:
     from fastapi.encoders import jsonable_encoder
